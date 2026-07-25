@@ -1,18 +1,12 @@
 VERSION 0.8
 
-# 基础镜像：编译工具链 + boost 都装在容器里，宿主机无需安装任何依赖。
+# 未显式选择构建环境的编排目标使用此基础镜像。
 FROM ubuntu:24.04
 
-# 安装构建期依赖。
-#   g++(13) 支持 C++20（concepts / ranges / <format>）。
-#   clang-tidy 供 lint 使用；libboost 暂未被内核使用，预装以备后续 HTTP 入口层。
+# 编译工具链与开发依赖只在 .devcontainer/Dockerfile 中维护。
+# Earthly 与 VS Code Dev Containers 因此使用完全相同的 Ubuntu、GCC、Boost 和 clang 工具。
 deps:
-    RUN apt-get update && apt-get install -y --no-install-recommends \
-            g++ \
-            make \
-            clang-tidy \
-            libboost-all-dev \
-        && rm -rf /var/lib/apt/lists/*
+    FROM DOCKERFILE -f .devcontainer/Dockerfile .
     WORKDIR /app
     # 只拷贝构建所需，最大化利用缓存。
     COPY Makefile .

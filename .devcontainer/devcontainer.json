@@ -1,0 +1,37 @@
+{
+  "name": "InferSched C++20",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "remoteUser": "root",
+  "containerEnv": {
+    "CC": "gcc",
+    "CXX": "g++"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools"
+      ],
+      "settings": {
+        "C_Cpp.default.compilerPath": "/usr/bin/g++",
+        "C_Cpp.default.cStandard": "c17",
+        "C_Cpp.default.cppStandard": "c++20",
+        "C_Cpp.default.includePath": [
+          "${containerWorkspaceFolder}/include",
+          "${containerWorkspaceFolder}/src",
+          "${containerWorkspaceFolder}/tests"
+        ],
+        "C_Cpp.default.browse.path": [
+          "${containerWorkspaceFolder}/include",
+          "${containerWorkspaceFolder}/src",
+          "${containerWorkspaceFolder}/tests"
+        ],
+        "files.associations": {
+          "*.h": "cpp"
+        }
+      }
+    }
+  }
+}

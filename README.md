@@ -87,6 +87,9 @@ blocks = ceil((prompt_tokens + generated_tokens) / tokens_per_block)
 
 ```text
 InferSched/
+├── .devcontainer/
+│   ├── Dockerfile      # Earthly 与 VS Code 共用的工具链和依赖
+│   └── devcontainer.json
 ├── include/infersched/
 │   ├── request.h       # 请求属性、状态和逻辑时间类型
 │   ├── clock.h         # 时钟 concept 与逻辑时钟
@@ -105,6 +108,26 @@ InferSched/
 ```
 
 核心实现位于头文件中，目前没有 HTTP Server 或真实模型执行层。
+
+## VS Code 开发环境
+
+项目提供 Dev Container 配置。VS Code 在容器中运行 C/C++ 扩展，因此补全、跳转、
+错误诊断和调试都使用 Ubuntu 24.04、GCC 13、C++20 以及容器内的依赖，不要求宿主机
+安装相同版本的编译器或 Boost。
+
+1. 安装并启动 Docker。
+2. 使用 VS Code 打开项目。
+3. 从命令面板执行 `Dev Containers: Reopen in Container`。
+
+首次打开需要构建开发镜像。进入容器后可使用以下命令快速验证环境：
+
+```bash
+make compile
+make compile-test
+```
+
+`.devcontainer/Dockerfile` 是开发和构建依赖的唯一来源；Earthfile 的 `+deps` 目标
+通过 `FROM DOCKERFILE` 直接复用它。以后添加或升级依赖时只需修改这一个 Dockerfile。
 
 ## 构建与测试
 
